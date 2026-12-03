@@ -1,0 +1,74 @@
+### 1. GET: lista lokalizacji (na start pusta)
+GET http://localhost:55556/api/locations
+
+### 2. POST: dodaj Szczecin
+POST http://localhost:55556/api/locations
+Content-Type: application/json
+
+{ "city": "Szczecin", "country": "PL", "latitude": 53.4289, "longitude": 14.553 }
+
+### 3. POST: dodaj Police
+POST http://localhost:55556/api/locations
+Content-Type: application/json
+
+{ "city": "Police", "country": "PL", "latitude": 53.5521, "longitude": 14.5718 }
+
+### 4. POST: dodaj Berlin
+POST http://localhost:55556/api/locations
+Content-Type: application/json
+
+{ "city": "Berlin", "country": "DE", "latitude": 52.52, "longitude": 13.405 }
+
+### 5. GET: jedna lokalizacja
+GET http://localhost:55556/api/locations/1
+
+### 6. PUT: podmiana całej lokalizacji
+PUT http://localhost:55556/api/locations/3
+Content-Type: application/json
+
+{ "city": "Hamburg", "country": "DE", "latitude": 53.55, "longitude": 9.99 }
+
+### 7. PATCH: zmiana jednego pola
+PATCH http://localhost:55556/api/locations/3
+Content-Type: application/json
+
+{ "city": "Munich" }
+
+### 8. POST: pomiar dla Szczecina (relacja przez link)
+POST http://localhost:55556/api/measurements
+Content-Type: application/json
+
+{ "date": "2026-12-05", "celsius": 3.5, "location": "http://localhost:55556/api/locations/1" }
+
+### 9. POST: drugi pomiar dla Szczecina
+POST http://localhost:55556/api/measurements
+Content-Type: application/json
+
+{ "date": "2026-11-20", "celsius": 7.0, "location": "http://localhost:55556/api/locations/1" }
+
+### 10. GET: lista pomiarów
+GET http://localhost:55556/api/measurements
+
+### 11. GET: lokalizacja pomiaru (relacja)
+GET http://localhost:55556/api/measurements/1/location
+
+### 12. GET: pomiary lokalizacji (relacja odwrotna)
+GET http://localhost:55556/api/locations/1/measurements
+
+### 13. GET: lista dostępnych wyszukiwań
+GET http://localhost:55556/api/locations/search
+
+### 14. Query method: lokalizacje wg kraju, stronicowane
+GET http://localhost:55556/api/locations/search/findByCountry?country=PL&page=0&size=1
+
+### 15. Query method: lokalizacja wg miasta
+GET http://localhost:55556/api/locations/search/findByCity?city=Szczecin
+
+### 16. Query method: pomiary od daty dla lokalizacji, stronicowane
+GET http://localhost:55556/api/measurements/search/findByDateGreaterThanEqualAndLocation?date=2026-12-01&location=1&page=0&size=10
+
+### 17. DELETE: usunięcie lokalizacji bez pomiarów
+DELETE http://localhost:55556/api/locations/3
+
+### 18. GET: nieistniejąca lokalizacja (→ 404)
+GET http://localhost:55556/api/locations/99
