@@ -1,0 +1,50 @@
+### 1. GET lista – poprawne
+GET http://localhost:55556/api/people
+
+### 2. GET osoba – poprawne
+GET http://localhost:55556/api/people/1
+
+### 3. GET osoba – niepoprawne (indeks poza listą → 404)
+GET http://localhost:55556/api/people/99
+
+### 4. POST dodanie – poprawne (→ 201)
+POST http://localhost:55556/api/people
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "familyName": "Nowak"
+}
+
+### 5. POST dodanie – niepoprawne (zepsuty JSON → 400)
+POST http://localhost:55556/api/people
+Content-Type: application/json
+
+{ "firstName": "Anna", "familyName": }
+
+### 6. PUT edycja – poprawne
+PUT http://localhost:55556/api/people/0
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "familyName": "Kowalski"
+}
+
+### 7. PUT edycja – niepoprawne (→ 404)
+PUT http://localhost:55556/api/people/99
+Content-Type: application/json
+
+{
+  "firstName": "Nikt",
+  "familyName": "Nigdzie"
+}
+
+### 8. DELETE usunięcie – poprawne (→ 204)
+DELETE http://localhost:55556/api/people/1
+
+### 9. DELETE usunięcie – niepoprawne (→ 404)
+DELETE http://localhost:55556/api/people/99
+
+### 10. GET lista – stan końcowy
+GET http://localhost:55556/api/people
